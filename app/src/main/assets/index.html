@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lingua – Học đa ngôn ngữ</title>
+<style>
+:root{--bg:#f5f6fb;--cd:#fff;--tx:#1f2430;--mu:#6b7280;--pr:#6c5ce7;--ac:#00b894;--bd:#e4e6ee;--rd:#e17055;--sf:#ecebff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12141c;--cd:#1c202b;--tx:#eceef4;--mu:#9aa1b2;--bd:#2a2f3d;--sf:#26264a}}
+:root[data-theme="dark"]{--bg:#12141c;--cd:#1c202b;--tx:#eceef4;--mu:#9aa1b2;--bd:#2a2f3d;--sf:#26264a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+nav{position:fixed;z-index:5;background:var(--cd);border:1px solid var(--bd);display:flex;gap:2px}
+nav b{display:none}
+nav button{flex:1;background:none;border:0;color:var(--mu);font:inherit;font-size:11px;padding:8px 2px;border-radius:12px;cursor:pointer}
+nav button span{display:block;font-size:20px}nav button.on{color:var(--pr);background:var(--sf)}
+nav{left:0;right:0;bottom:0;padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));border-width:1px 0 0}
+main{max-width:860px;margin:0 auto;padding:16px 14px 96px}
+@media(min-width:800px){nav{top:0;bottom:0;right:auto;width:190px;flex-direction:column;padding:16px 10px;border-width:0 1px 0 0}nav b{display:block;font-size:22px;color:var(--pr);padding:4px 10px 14px}nav button{flex:none;text-align:left;font-size:15px;padding:10px 12px}nav button span{display:inline;margin-right:8px;font-size:18px}main{margin-left:190px;max-width:none;padding:24px 32px}main>div{max-width:820px;margin:auto}}
+h1{margin:0 0 4px;font-size:26px}h2{font-size:18px;margin:20px 0 8px}p{margin:4px 0}.mu{color:var(--mu);font-size:14px}
+.cd{background:var(--cd);border:1px solid var(--bd);border-radius:18px;padding:16px;margin:10px 0}
+.g{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{flex:1}
+button.b,.o{font:inherit;cursor:pointer;border-radius:12px;border:1px solid var(--bd);background:var(--cd);color:var(--tx);padding:9px 14px}
+button.p{background:var(--pr);color:#fff;border-color:var(--pr);font-weight:600}
+button.ic{background:none;border:0;font-size:20px;cursor:pointer}
+.o{display:block;width:100%;text-align:left;margin:6px 0}.o.ok{background:#00b89433;border-color:var(--ac)}.o.no{background:#e1705533;border-color:var(--rd)}
+.bar{height:10px;background:var(--bd);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pr),var(--ac))}
+.big{font-size:44px;text-align:center;margin:10px 0}.lc{cursor:pointer}.lc.on{border:2px solid var(--pr);background:var(--sf)}
+input,select,textarea{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:9px;width:100%}
+.chat{max-height:46vh;overflow:auto}.m{padding:8px 12px;border-radius:14px;margin:6px 0;max-width:85%;white-space:pre-wrap}.m.u{background:var(--pr);color:#fff;margin-left:auto}.m.a{background:var(--sf)}
+.bars{display:flex;gap:8px;align-items:flex-end;height:120px}.bars div{flex:1;text-align:center;font-size:11px;color:var(--mu)}.bars i{display:block;background:var(--pr);border-radius:6px 6px 0 0;min-height:2px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs .b.on{background:var(--pr);color:#fff}
+</style></head><body>
+<nav id="nv"></nav><main><div id="app"></div></main>
+<script>
+const L={
+en:{n:"English",f:"🇬🇧",t:"en-US",w:[["hello","/həˈloʊ/","xin chào","hello"],["thank you","/θæŋk juː/","cảm ơn","thank you"],["water","/ˈwɔːtər/","nước","water"],["friend","/frɛnd/","bạn bè","friend"],["goodbye","/ɡʊdˈbaɪ/","tạm biệt","goodbye"]],s:["Nice to meet you.","Rất vui được gặp bạn.","Nice to meet you."]},
+vi:{n:"Tiếng Việt",f:"🇻🇳",t:"vi-VN",w:[["xin chào","/sin t͡ɕaːw/","xin chào","hello"],["cảm ơn","/kaːm əːn/","cảm ơn","thank you"],["nước","/nɨək/","nước","water"],["bạn","/ɓaːn/","bạn","friend"],["tạm biệt","/taːm ɓiət/","tạm biệt","goodbye"]],s:["Bạn khỏe không?","Bạn khỏe không?","How are you?"]},
+ja:{n:"日本語",f:"🇯🇵",t:"ja-JP",w:[["こんにちは","/konnitɕiwa/","xin chào","hello"],["ありがとう","/aɾiɡatoː/","cảm ơn","thank you"],["水","/mizɯ/","nước","water"],["友達","/tomodatɕi/","bạn bè","friend"],["さようなら","/sajoːnaɾa/","tạm biệt","goodbye"]],s:["はじめまして。","Rất hân hạnh được gặp bạn.","Nice to meet you."]},
+ko:{n:"한국어",f:"🇰🇷",t:"ko-KR",w:[["안녕하세요","/annjʌŋhasejo/","xin chào","hello"],["감사합니다","/kamsahamnida/","cảm ơn","thank you"],["물","/mul/","nước","water"],["친구","/tɕʰinɡu/","bạn bè","friend"],["안녕히 가세요","/annjʌŋi kasejo/","tạm biệt","goodbye"]],s:["만나서 반갑습니다.","Rất vui được gặp bạn.","Nice to meet you."]},
+zh:{n:"中文",f:"🇨🇳",t:"zh-CN",w:[["你好","/ni˨˩ xaʊ˨˩/","xin chào","hello"],["谢谢","/ɕjɛ˥˩ ɕjɛ/","cảm ơn","thank you"],["水","/ʂweɪ˨˩/","nước","water"],["朋友","/pʰɤŋ˧˥ joʊ˨˩/","bạn bè","friend"],["再见","/t͡saɪ˥˩ t͡ɕjɛn˥˩/","tạm biệt","goodbye"]],s:["很高兴认识你。","Rất vui được quen bạn.","Nice to meet you."]},
+fr:{n:"Français",f:"🇫🇷",t:"fr-FR",w:[["bonjour","/bɔ̃ʒuʁ/","xin chào","hello"],["merci","/mɛʁsi/","cảm ơn","thank you"],["eau","/o/","nước","water"],["ami","/ami/","bạn bè","friend"],["au revoir","/o ʁəvwaʁ/","tạm biệt","goodbye"]],s:["Enchanté de vous rencontrer.","Rất vui được gặp bạn.","Nice to meet you."]},
+de:{n:"Deutsch",f:"🇩🇪",t:"de-DE",w:[["hallo","/ˈhalo/","xin chào","hello"],["danke","/ˈdaŋkə/","cảm ơn","thank you"],["Wasser","/ˈvasɐ/","nước","water"],["Freund","/fʁɔʏnt/","bạn bè","friend"],["Tschüss","/tʃʏs/","tạm biệt","goodbye"]],s:["Freut mich, dich kennenzulernen.","Rất vui được gặp bạn.","Nice to meet you."]},
+es:{n:"Español",f:"🇪🇸",t:"es-ES",w:[["hola","/ˈola/","xin chào","hello"],["gracias","/ˈɡɾasjas/","cảm ơn","thank you"],["agua","/ˈaɣwa/","nước","water"],["amigo","/aˈmiɣo/","bạn bè","friend"],["adiós","/aˈðjos/","tạm biệt","goodbye"]],s:["Mucho gusto.","Rất vui được gặp bạn.","Nice to meet you."]},
+it:{n:"Italiano",f:"🇮🇹",t:"it-IT",w:[["ciao","/ˈtʃao/","xin chào","hello"],["grazie","/ˈɡrattsje/","cảm ơn","thank you"],["acqua","/ˈakkwa/","nước","water"],["amico","/aˈmiko/","bạn bè","friend"],["arrivederci","/arriveˈdertʃi/","tạm biệt","goodbye"]],s:["Piacere di conoscerti.","Rất vui được gặp bạn.","Nice to meet you."]},
+th:{n:"ไทย",f:"🇹🇭",t:"th-TH",w:[["สวัสดี","/sà.wàt.diː/","xin chào","hello"],["ขอบคุณ","/kʰɔ̀ːp.kʰun/","cảm ơn","thank you"],["น้ำ","/náːm/","nước","water"],["เพื่อน","/pʰɯ̂an/","bạn bè","friend"],["ลาก่อน","/laː.kɔ̀n/","tạm biệt","goodbye"]],s:["ยินดีที่ได้รู้จัก","Rất vui được làm quen.","Nice to meet you."]}};
+const T={vi:{dash:"Tổng quan",langs:"Ngôn ngữ",lessons:"Bài học",vocab:"Từ vựng",practice:"Luyện tập",tutor:"Gia sư AI",progress:"Tiến độ",profile:"Hồ sơ",hi:"Xin chào",streak:"ngày liên tiếp",chk:"Điểm danh +5 XP",chked:"Đã điểm danh hôm nay ✓",quests:"Nhiệm vụ hôm nay",q1:"Trả lời 10 câu hỏi",q2:"Kiếm 30 XP",q3:"Điểm danh",place:"Kiểm tra đầu vào",placeD:"Xác định trình độ của bạn",pick:"Chọn ngôn ngữ muốn học",flash:"Flashcard",favs:"Yêu thích",all:"Tất cả",listen:"Luyện nghe",speak:"Luyện nói",quiz:"Trắc nghiệm",next:"Tiếp",done:"Hoàn thành",score:"Điểm",back:"Quay lại",send:"Gửi",name:"Tên",uil:"Ngôn ngữ giao diện",theme:"Giao diện",reset:"Xóa dữ liệu",sub:"Phụ đề song ngữ",speed:"Tốc độ",rec:"Bấm để nói",flip:"Lật thẻ",badges:"Huy hiệu",board:"Bảng xếp hạng",week:"XP 7 ngày qua",ask:"Nhập tin nhắn… (thử: dạy tôi, roleplay, hoặc một từ)",l1:"Từ vựng cơ bản",l2:"Nghe và chọn từ",l3:"Thử thách tổng hợp",lv:"Cấp độ"},
+en:{dash:"Dashboard",langs:"Languages",lessons:"Lessons",vocab:"Vocabulary",practice:"Practice",tutor:"AI Tutor",progress:"Progress",profile:"Profile",hi:"Hello",streak:"day streak",chk:"Check in +5 XP",chked:"Checked in today ✓",quests:"Today’s quests",q1:"Answer 10 questions",q2:"Earn 30 XP",q3:"Check in",place:"Placement test",placeD:"Find your level",pick:"Choose a language to learn",flash:"Flashcards",favs:"Favorites",all:"All",listen:"Listening",speak:"Speaking",quiz:"Quiz",next:"Next",done:"Finish",score:"Score",back:"Back",send:"Send",name:"Name",uil:"Interface language",theme:"Theme",reset:"Reset data",sub:"Bilingual subtitles",speed:"Speed",rec:"Tap to speak",flip:"Flip card",badges:"Badges",board:"Leaderboard",week:"XP last 7 days",ask:"Type a message… (try: teach me, roleplay, or a word)",l1:"Basic vocabulary",l2:"Listen and choose",l3:"Mixed challenge",lv:"Level"}};
+let S={name:"Learner",ui:"vi",theme:"auto",learn:"en",lv:"A1",xp:0,streak:0,last:"",fav:{},days:{},done:{},chk:"",placed:0};
+try{Object.assign(S,JSON.parse(localStorage.getItem("lingua1")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("lingua1",JSON.stringify(S))}catch(e){}};
+const t=k=>T[S.ui][k]||k,$=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const day=(o=0)=>new Date(Date.now()-o*864e5).toISOString().slice(0,10);
+const shuf=a=>[...a].sort(()=>Math.random()-.5);
+const mi=()=>S.learn==="vi"?3:(S.learn==="en"&&S.ui==="en")?2:(S.ui==="vi"?2:3);
+let R="dash",Q=null,V={m:"list",i:0,f:0},P={tab:"listen",sub:true,rate:1,res:""},C=[],RP=0;
+function addXP(n,q=0){const d=S.days[day()]||(S.days[day()]={xp:0,q:0});d.xp+=n;d.q+=q;S.xp+=n;
+ if(S.last!==day()){S.streak=S.last===day(1)?S.streak+1:1;S.last=day()}save()}
+function speak(x,rate=1){if(window.Android){Android.speak(x,L[S.learn].t,rate);return}try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x);u.lang=L[S.learn].t;u.rate=rate;speechSynthesis.speak(u)}catch(e){}}
+const sw=i=>speak(L[S.learn].w[i][0]);
+function go(r){R=r;Q=null;render()}
+function render(){const r=document.documentElement;S.theme==="auto"?r.removeAttribute("data-theme"):r.dataset.theme=S.theme;
+ const ic={dash:"🏠",langs:"🌍",lessons:"📚",vocab:"🔤",practice:"🎧",tutor:"🤖",progress:"📈",profile:"👤"};
+ $("#nv").innerHTML="<b>Lingua</b>"+Object.keys(ic).map(k=>`<button class="${R===k&&!Q?"on":""}" onclick="go('${k}')"><span>${ic[k]}</span>${t(k)}</button>`).join("");
+ $("#app").innerHTML=Q?quizV():PG[R]();document.documentElement.lang=S.ui;
+ if(Q&&!Q.ans&&Q.qs[Q.i].say)setTimeout(()=>speak(Q.qs[Q.i].say),200)}
+const lvl=()=>Math.floor(S.xp/100)+1;
+const bar=p=>`<div class="bar"><i style="width:${Math.min(100,p)}%"></i></div>`;
+const PG={
+dash(){const d=S.days[day()]||{xp:0,q:0},c=L[S.learn];
+ return `<h1>${t("hi")}, ${esc(S.name)} 👋</h1><p class="mu">${c.f} ${c.n} · ${t("lv")} ${S.lv}</p>
+ <div class="cd"><div class="row"><b>⭐ Lv ${lvl()}</b><span class="sp"></span><span>🔥 ${S.streak} ${t("streak")}</span></div>${bar(S.xp%100)}<p class="mu">${S.xp} XP</p>
+ <button class="b p" ${S.chk===day()?"disabled":""} onclick="chk()">${S.chk===day()?t("chked"):t("chk")}</button></div>
+ <div class="cd"><b>${t("quests")}</b>${[[t("q1"),d.q,10],[t("q2"),d.xp,30],[t("q3"),S.chk===day()?1:0,1]].map(q=>`<p>${q[1]>=q[2]?"✅":"⬜"} ${q[0]} <span class="mu">(${Math.min(q[1],q[2])}/${q[2]})</span></p>`).join("")}</div>
+ <div class="row"><button class="b p" onclick="go('lessons')">📚 ${t("lessons")}</button><button class="b" onclick="mk('place')">🎯 ${t("place")}</button><button class="b" onclick="go('tutor')">🤖 ${t("tutor")}</button></div>`},
+langs(){return `<h1>${t("langs")}</h1><p class="mu">${t("pick")}</p><div class="g">${Object.keys(L).map(k=>`<div class="cd lc ${S.learn===k?"on":""}" onclick="S.learn='${k}';save();go('lessons')"><div class="big" style="margin:0">${L[k].f}</div><b>${L[k].n}</b></div>`).join("")}</div>`},
+lessons(){const c=L[S.learn];return `<h1>${c.f} ${t("lessons")}</h1><p class="mu">${t("lv")} ${S.lv}</p>${["l1","l2","l3"].map((k,i)=>`<div class="cd row"><span style="font-size:28px">${S.done[S.learn+i]?"✅":["📖","🎧","🏆"][i]}</span><div class="sp"><b>${t(k)}</b><p class="mu">${c.w.length*(i==2?2:1)} Q · +${c.w.length*(i==2?2:1)*10} XP</p></div><button class="b p" onclick="mk('${i}')">▶</button></div>`).join("")}<div class="cd row"><span style="font-size:28px">🎯</span><div class="sp"><b>${t("place")}</b><p class="mu">${t("placeD")}</p></div><button class="b" onclick="mk('place')">▶</button></div>`},
+vocab(){const w=L[S.learn].w,m=mi();
+ if(V.m==="flash"){const x=w[V.i%w.length];return `<h1>${t("flash")}</h1><div class="cd lc" onclick="V.f=!V.f;render()" style="min-height:200px;text-align:center"><div class="big">${V.f?esc(x[m]):esc(x[0])}</div><p class="mu">${V.f?"":esc(x[1])}</p></div><div class="row"><button class="b" onclick="V.m='list';render()">${t("back")}</button><button class="b" onclick="sw(${V.i%w.length})">🔊</button><span class="sp"></span><button class="b p" onclick="V.i++;V.f=0;render()">${t("next")} →</button></div>`}
+ return `<h1>${t("vocab")}</h1><div class="row"><button class="b ${V.m==="list"?"p":""}" onclick="V.m='list';render()">${t("all")}</button><button class="b ${V.m==="fav"?"p":""}" onclick="V.m='fav';render()">❤️ ${t("favs")}</button><button class="b" onclick="V.m='flash';V.f=0;render()">🃏 ${t("flash")}</button></div>`+
+ w.map((x,i)=>({x,i})).filter(o=>V.m!=="fav"||S.fav[S.learn+o.i]).map(o=>`<div class="cd row"><div class="sp"><b style="font-size:20px">${esc(o.x[0])}</b> <span class="mu">${esc(o.x[1])}</span><p>${esc(o.x[m])}</p></div><button class="ic" onclick="sw(${o.i})">🔊</button><button class="ic" onclick="fv(${o.i})">${S.fav[S.learn+o.i]?"❤️":"🤍"}</button></div>`).join("")},
+practice(){const s=L[S.learn].s;let h=`<h1>${t("practice")}</h1><div class="tabs">${["listen","speak","quiz"].map(k=>`<button class="b ${P.tab===k?"on":""}" onclick="P.tab='${k}';P.res='';render()">${t(k)}</button>`).join("")}</div>`;
+ if(P.tab==="listen")h+=`<div class="cd"><p class="big" style="font-size:28px">${esc(s[0])}</p>${P.sub?`<p class="mu" style="text-align:center">${esc(S.ui==="vi"?s[1]:s[2])}</p>`:""}
+ <div class="row"><button class="b p" onclick="speak(L[S.learn].s[0],P.rate)">▶ Play</button><label><input type="checkbox" style="width:auto" ${P.sub?"checked":""} onchange="P.sub=this.checked;render()"> ${t("sub")}</label><select style="width:auto" onchange="P.rate=+this.value"><option value="1">${t("speed")} 1x</option><option value=".7" ${P.rate==.7?"selected":""}>0.7x</option><option value=".5" ${P.rate==.5?"selected":""}>0.5x</option></select></div></div><button class="b p" onclick="mk('1')">🎧 ${t("l2")}</button>`;
+ if(P.tab==="speak")h+=`<div class="cd"><p class="big" style="font-size:28px">${esc(s[0])}</p><div class="row" style="justify-content:center"><button class="b" onclick="speak(L[S.learn].s[0])">🔊</button><button class="b" onclick="speak(L[S.learn].s[0],.6)">🐢</button><button class="b p" onclick="rec()">🎤 ${t("rec")}</button></div><div id="sr" style="text-align:center;margin-top:10px">${P.res}</div></div>`;
+ if(P.tab==="quiz")h+=`<div class="row"><button class="b p" onclick="mk('0')">📖 ${t("l1")}</button><button class="b p" onclick="mk('2')">🏆 ${t("l3")}</button></div>`;return h},
+tutor(){if(!C.length)C=[["a",S.ui==="vi"?`Mình là gia sư ${L[S.learn].n}. Gõ “dạy tôi” để học từ mới, “roleplay” để đóng vai, hoặc gõ một từ để tra.`:`I’m your ${L[S.learn].n} tutor. Type “teach me”, “roleplay”, or a word to look up.`]];
+ return `<h1>${t("tutor")}</h1><div class="cd chat" id="ch">${C.map(m=>`<div class="m ${m[0]}">${esc(m[1])}</div>`).join("")}</div><div class="row"><input id="ci" placeholder="${esc(t("ask"))}" onkeydown="if(event.key==='Enter')tut()" style="flex:1"><button class="b p" onclick="tut()">${t("send")}</button></div>`},
+progress(){const ds=[6,5,4,3,2,1,0].map(o=>({d:day(o),x:(S.days[day(o)]||{xp:0}).xp})),mx=Math.max(30,...ds.map(d=>d.x));
+ const bd=[["🌱 10 XP",S.xp>=10],["🔥 3 "+t("streak"),S.streak>=3],["⭐ 100 XP",S.xp>=100],["❤️ 3 "+t("favs"),Object.keys(S.fav).filter(k=>S.fav[k]).length>=3],["🎯 "+t("place"),S.placed]];
+ const lb=[["Mai",420],["Kenji",310],["Sofia",260],["Linh",150],[S.name,S.xp]].sort((a,b)=>b[1]-a[1]);
+ return `<h1>${t("progress")}</h1><div class="cd"><b>${t("week")}</b><div class="bars" style="margin-top:8px">${ds.map(d=>`<div><i style="height:${d.x/mx*90}px"></i>${d.x}<br>${d.d.slice(8)}</div>`).join("")}</div></div>
+ <div class="cd"><b>${t("badges")}</b><div class="row" style="margin-top:8px">${bd.map(b=>`<span class="o" style="width:auto;margin:0;opacity:${b[1]?1:.35}">${b[0]}</span>`).join("")}</div></div>
+ <div class="cd"><b>${t("board")}</b>${lb.map((u,i)=>`<p>${["🥇","🥈","🥉"][i]||i+1+"."} ${esc(u[0])} — ${u[1]} XP</p>`).join("")}</div>`},
+profile(){return `<h1>${t("profile")}</h1><div class="cd"><p>${t("name")}</p><input value="${esc(S.name)}" onchange="S.name=this.value||'Learner';save();render()">
+ <p style="margin-top:10px">${t("uil")}</p><select onchange="S.ui=this.value;save();render()"><option value="vi" ${S.ui=="vi"?"selected":""}>Tiếng Việt</option><option value="en" ${S.ui=="en"?"selected":""}>English</option></select>
+ <p style="margin-top:10px">${t("theme")}</p><select onchange="S.theme=this.value;save();render()">${["auto","light","dark"].map(x=>`<option ${S.theme==x?"selected":""}>${x}</option>`).join("")}</select>
+ <p style="margin-top:14px"><button class="b" onclick="if(confirm('?')){localStorage.removeItem('lingua1');location.reload()}">${t("reset")}</button></p></div>`}};
+function chk(){if(S.chk!==day()){S.chk=day();addXP(5)}render()}
+function fv(i){const k=S.learn+i;S.fav[k]=!S.fav[k];save();render()}
+function mk(ty){const w=L[S.learn].w,m=mi(),types=ty==="place"||ty==="2"?["mean","listen"]:ty==="1"?["listen"]:["mean"],qs=[];
+ w.forEach((x,i)=>types.forEach(k=>{const pool=shuf(w.filter((_,j)=>j!==i)).slice(0,3),ls=k==="mean";
+  qs.push({k,say:ls?x[0]:x[0],q:ls?x[0]:"🔊",sub:ls?x[1]:"",o:shuf([x,...pool]).map(y=>({t:y[ls?m:0],ok:y===x}))})}));
+ Q={qs:shuf(qs),i:0,sc:0,ans:null,key:ty,fin:0};render()}
+function quizV(){if(Q.fin){return `<div class="cd" style="text-align:center"><div class="big">${Q.sc/Q.qs.length>=.6?"🎉":"💪"}</div><h1>${t("score")}: ${Q.sc}/${Q.qs.length}</h1><p>+${Q.sc*10} XP${Q.key==="place"?` · ${t("lv")} ${S.lv}`:""}</p><button class="b p" onclick="go('lessons')">${t("back")}</button></div>`}
+ const q=Q.qs[Q.i];return `<p class="mu">${Q.i+1}/${Q.qs.length}</p>${bar(Q.i/Q.qs.length*100)}<div class="cd"><div class="big">${esc(q.q)}</div><p class="mu" style="text-align:center">${esc(q.sub)}</p><p style="text-align:center"><button class="b" onclick="speak(Q.qs[Q.i].say)">🔊</button></p>
+ ${q.o.map((o,i)=>`<button class="o ${Q.ans?(o.ok?"ok":i===Q.ans-1?"no":""):""}" ${Q.ans?"disabled":""} onclick="ans(${i})">${esc(o.t)}</button>`).join("")}</div>${Q.ans?`<button class="b p" onclick="nx()">${t("next")} →</button>`:""}`}
+function ans(i){Q.ans=i+1;if(Q.qs[Q.i].o[i].ok)Q.sc++;render()}
+function nx(){Q.ans=null;Q.i++;if(Q.i>=Q.qs.length){Q.fin=1;addXP(Q.sc*10,Q.qs.length);
+ if(Q.key==="place"){const p=Q.sc/Q.qs.length;S.lv=p<.3?"A1":p<.5?"A2":p<.7?"B1":p<.85?"B2":p<1?"C1":"C2";S.placed=1}else if(Q.sc/Q.qs.length>=.6)S.done[S.learn+Q.key]=1;save()}render()}
+const norm=s=>s.toLowerCase().replace(/[^\p{L}\p{N}]/gu,"");
+function sim(a,b){a=norm(a);b=norm(b);if(!a||!b)return 0;const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>[i,...Array(n).fill(0)]);for(let j=1;j<=n;j++)d[0][j]=j;
+ for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return Math.round(100*(1-d[m][n]/Math.max(m,n)))}
+function rec(){if(window.Android){$("#sr").textContent="🎤 …";Android.listen(L[S.learn].t);return}const SR=window.SpeechRecognition||window.webkitSpeechRecognition,o=$("#sr");
+ if(!SR){o.textContent=S.ui==="vi"?"Trình duyệt này chưa hỗ trợ nhận diện giọng nói (hãy dùng Chrome hoặc Safari).":"Speech recognition isn’t supported in this browser (try Chrome or Safari).";return}
+ const r=new SR();r.lang=L[S.learn].t;o.textContent="🎤 …";
+ r.onresult=e=>{const x=e.results[0][0].transcript,sc=sim(x,L[S.learn].s[0]),vi=S.ui==="vi";addXP(sc>=60?5:1);
+  P.res=`<p>“${esc(x)}”</p><h2>${sc}/100 ${sc>=85?"🌟":sc>=60?"👍":"💪"}</h2><p class="mu">${sc>=85?(vi?"Phát âm rất tốt!":"Great pronunciation!"):sc>=60?(vi?"Khá tốt. Nghe lại mẫu và chú ý ngữ điệu.":"Good. Replay the model and watch intonation."):(vi?"Hãy nghe bản chậm 🐢 rồi nhắc lại từng cụm.":"Play the slow version 🐢 and repeat phrase by phrase.")}</p>`;render()};
+ r.onerror=()=>{o.textContent=S.ui==="vi"?"Không nghe được. Hãy cho phép micro rồi thử lại.":"Couldn’t hear you. Allow the mic and retry."};try{r.start()}catch(e){}}
+function tut(){const i=$("#ci"),v=i.value.trim();if(!v)return;const w=L[S.learn].w,m=mi(),vi=S.ui==="vi";C.push(["u",v]);let a;const l=v.toLowerCase();
+ const hit=w.find(x=>x[0].toLowerCase()===l||x[m].toLowerCase()===l);
+ if(/roleplay|đóng vai/.test(l)){RP=1;const x=w[0];a=`${x[0]}! ${L[S.learn].s[0]}\n${vi?"Hãy trả lời, rồi nói từ":"Reply, then say"}: ${w[1][0]} (${w[1][m]})`;speak(x[0]+". "+L[S.learn].s[0])}
+ else if(/dạy|teach|học|learn/.test(l)){const x=w[Math.floor(Math.random()*w.length)];a=`${x[0]} ${x[1]}\n= ${x[m]}`;speak(x[0])}
+ else if(hit){a=`${hit[0]} ${hit[1]}\n= ${hit[m]}`;speak(hit[0])}
+ else if(RP){const nx=w[Math.floor(Math.random()*w.length)],ok=w.some(x=>l.includes(x[0].toLowerCase()));a=(ok?(vi?"Tốt lắm! 👏 ":"Well done! 👏 "):(vi?"Cố lên! ":"Keep going! "))+`\n${vi?"Giờ hãy nói":"Now say"}: ${nx[0]} (${nx[m]})`;if(ok)addXP(2);speak(nx[0])}
+ else a=vi?"Mình chưa hiểu. Hãy thử: “dạy tôi”, “roleplay”, hoặc gõ một từ vựng.":"I didn’t get that. Try “teach me”, “roleplay”, or type a vocabulary word.";
+ C.push(["a",a]);render();const c=$("#ch");if(c)c.scrollTop=c.scrollHeight}
+function speechTip(x){const sc=sim(x,L[S.learn].s[0]),vi=S.ui==="vi";addXP(sc>=60?5:1);P.res=`<p>“${esc(x)}”</p><h2>${sc}/100 ${sc>=85?"🌟":sc>=60?"👍":"💪"}</h2><p class="mu">${sc>=85?(vi?"Phát âm rất tốt!":"Great pronunciation!"):sc>=60?(vi?"Khá tốt. Nghe lại mẫu và chú ý ngữ điệu.":"Good. Replay the model and watch intonation."):(vi?"Hãy nghe bản chậm 🐢 rồi nhắc lại từng cụm.":"Play the slow version 🐢 and repeat phrase by phrase.")}</p>`;render()}
+window.onNativeSpeech=speechTip;
+window.onNativeSpeechError=c=>{const vi=S.ui==="vi",o=$("#sr");if(o)o.textContent=c==="perm"?(vi?"Hãy cấp quyền micro cho Lingua trong Cài đặt.":"Please allow the microphone in Settings."):c==="na"?(vi?"Thiết bị chưa có dịch vụ nhận diện giọng nói (cần Google).":"No speech recognition service on this device."):(vi?"Không nghe được. Thử lại nhé.":"Couldn’t hear you. Try again.")};
+window.appBack=()=>{if(Q){Q=null;render();return true}if(R!=="dash"){go("dash");return true}return false};
+render();
+</script></body></html>
